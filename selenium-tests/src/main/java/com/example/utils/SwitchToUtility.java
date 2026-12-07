@@ -1,35 +1,35 @@
 package com.example.utils;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class SwitchToUtility extends Utility {
-
-    private static WebDriver.TargetLocator switchTo() {
+public class SwitchToUtility {
+    private static WebDriver.TargetLocator switchTo(WebDriver driver) {
         return driver.switchTo();
     }
 
-    public static String getAlertText() {
-        return switchTo().alert().getText();
+    public static String getAlertText(WebDriver driver) {
+        return switchTo(driver).alert().getText();
     }
 
-    public static void acceptAlert() {
-        switchTo().alert().accept();
+    public static void acceptAlert(WebDriver driver) {
+        switchTo(driver).alert().accept();
     }
 
-    public static void dismissAlert() {
-        switchTo().alert().dismiss();
+    public static void dismissAlert(WebDriver driver) {
+        switchTo(driver).alert().dismiss();
     }
 
-    public static void setAlertText(String alertText) {
-        switchTo().alert().sendKeys(alertText);
+    public static void setAlertText(WebDriver driver, String t) {
+        switchTo(driver).alert().sendKeys(t);
     }
 
-    public static void switchToFrameByElement(WebElement element) {
-        switchTo().frame(element);
+    public static void switchToFrameByElement(WebDriver driver, WebElement element) {
+        switchTo(driver).frame(element);
     }
 
-    public static void switchToDefaultContent() {
-        switchTo().defaultContent();
+    public static void switchToDefaultContent(WebDriver driver) {
+        switchTo(driver).defaultContent();
     }
 }
