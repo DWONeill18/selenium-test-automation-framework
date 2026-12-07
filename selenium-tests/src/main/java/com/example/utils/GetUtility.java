@@ -1,18 +1,18 @@
 package com.example.utils;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
-public class GetUtility extends Utility{
-
-    public static String getText(By locator) {
+public class GetUtility {
+    public static String getText(WebDriver driver, By locator) {
         return driver.findElement(locator).getText();
     }
 
-    public static String getAttribute(By locator, String attributeName) {
-        return driver.findElement(locator).getDomAttribute(attributeName);
+    public static String getAttribute(WebDriver driver, By locator, String name) {
+        return driver.findElement(locator).getDomAttribute(name);
     }
 
-    public static String getURL() {
+    public static String getURL(WebDriver driver) {
         return driver.getCurrentUrl();
     }
 }
