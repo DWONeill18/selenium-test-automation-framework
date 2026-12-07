@@ -10,9 +10,9 @@ import org.openqa.selenium.support.ui.FluentWait;
 
 import java.time.Duration;
 
-public class WaitUtility extends Utility {
+public class WaitUtility {
 
-    public static String fluentWaitUntilTextContains(int seconds, By locator, String expectedText) {
+    public static String fluentWaitUntilTextContains(WebDriver driver, int seconds, By locator, String expectedText) {
         FluentWait<WebDriver> wait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(seconds))
                 .pollingEvery(Duration.ofMillis(500))
@@ -24,7 +24,7 @@ public class WaitUtility extends Utility {
         });
     }
 
-    public static String fluentWaitUntilIntermediatePercentage(int seconds, By locator) {
+    public static String fluentWaitUntilIntermediatePercentage(WebDriver driver, int seconds, By locator) {
         FluentWait<WebDriver> wait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(seconds))
                 .pollingEvery(Duration.ofMillis(500))
@@ -40,7 +40,7 @@ public class WaitUtility extends Utility {
         });
     }
 
-    public static void fluentWaitUntilText(int seconds, By locator, String expectedText) {
+    public static void fluentWaitUntilText(WebDriver driver, int seconds, By locator, String expectedText) {
         FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(seconds))
                 .pollingEvery(Duration.ofMillis(500))
@@ -48,7 +48,7 @@ public class WaitUtility extends Utility {
         fluentWait.until(ExpectedConditions.textToBe(locator, expectedText));
     }
 
-    public static void fluentWaitUntilVisible(int seconds, By locator) {
+    public static void fluentWaitUntilVisible(WebDriver driver, int seconds, By locator) {
         FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(seconds))
                 .pollingEvery(Duration.ofMillis(500))
