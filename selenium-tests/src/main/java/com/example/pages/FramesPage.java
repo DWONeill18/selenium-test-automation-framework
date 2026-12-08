@@ -2,12 +2,16 @@ package com.example.pages;
 
 import com.example.base.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
 import static com.example.utils.GetUtility.getText;
 import static com.example.utils.SwitchToUtility.switchToDefaultContent;
 import static com.example.utils.SwitchToUtility.switchToFrameByElement;
 
 public class FramesPage extends BasePage {
+    public FramesPage(WebDriver driver) {
+        super(driver);
+    }
 
     private By adminPageMenuButton = By.cssSelector("[data-testid='nav-admin']");
     private By logoutMenuButton = By.cssSelector("[data-testid='logout']");
@@ -26,13 +30,13 @@ public class FramesPage extends BasePage {
     private By textInFrameTwo = By.cssSelector("body p");
 
     public String getFramesPageHeader() {
-        return getText(pageHeader);
+        return getText(driver, pageHeader);
     }
 
     public AdminPage clickAdminPageButton() {
         scroll(adminPageMenuButton);
         click(adminPageMenuButton);
-        return new AdminPage();
+        return new AdminPage(driver);
     }
 
     public boolean isAdminPageButtonEnabled() {
@@ -42,46 +46,46 @@ public class FramesPage extends BasePage {
     public TablePage clickTablePageButton() {
         scroll(tablePageMenuButton);
         click(tablePageMenuButton);
-        return new TablePage();
+        return new TablePage(driver);
     }
 
     public FormPage clickFormPageButton() {
         scroll(formPageMenuButton);
         click(formPageMenuButton);
-        return new FormPage();
+        return new FormPage(driver);
     }
 
     public ProgressPage clickProgressPageButton() {
         scroll(progressPageMenuButton);
         click(progressPageMenuButton);
-        return new ProgressPage();
+        return new ProgressPage(driver);
     }
 
     public SearchPage clickSearchPageButton() {
         scroll(searchPageMenuButton);
         click(searchPageMenuButton);
-        return new SearchPage();
+        return new SearchPage(driver);
     }
 
     public LoginPage clickLogoutButton() {
         scroll(logoutMenuButton);
         click(logoutMenuButton);
-        return new LoginPage();
+        return new LoginPage(driver);
     }
 
     public void switchToFrameOne() {
-        switchToFrameByElement(find(iFrameOne));
+        switchToFrameByElement(driver, find(iFrameOne));
     }
 
     public void switchToFrameTwo() {
-        switchToFrameByElement(find(iFrameTwo));
+        switchToFrameByElement(driver, find(iFrameTwo));
     }
 
     public String getTextInMainFrame() {
 
         String mainFrameText = find(textInMainFrame).getText();
         System.out.println("Main Frame Text: " + mainFrameText);
-        switchToDefaultContent();
+        switchToDefaultContent(driver);
         return mainFrameText;
     }
 
@@ -89,7 +93,7 @@ public class FramesPage extends BasePage {
         switchToFrameOne();
         String frameOneText = find(textInFrameOne).getText();
         System.out.println("FrameOne Text: " + frameOneText);
-        switchToDefaultContent();
+        switchToDefaultContent(driver);
         return frameOneText;
     }
 
@@ -97,7 +101,7 @@ public class FramesPage extends BasePage {
         switchToFrameTwo();
         String frameTwoText = find(textInFrameTwo).getText();
         System.out.println("FrameTwo Text: " + frameTwoText);
-        switchToDefaultContent();
+        switchToDefaultContent(driver);
         return frameTwoText;
     }
 
