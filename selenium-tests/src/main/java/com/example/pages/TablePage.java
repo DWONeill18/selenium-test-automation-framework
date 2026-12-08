@@ -2,6 +2,7 @@ package com.example.pages;
 
 import com.example.base.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,6 +16,9 @@ import static com.example.utils.SwitchToUtility.dismissAlert;
 import static com.example.utils.SwitchToUtility.setAlertText;
 
 public class TablePage extends BasePage {
+    public TablePage(WebDriver driver) {
+        super(driver);
+    }
 
     private By adminPageMenuButton = By.cssSelector("[data-testid='nav-admin']");
     private By logoutMenuButton = By.cssSelector("[data-testid='logout']");
@@ -30,13 +34,13 @@ public class TablePage extends BasePage {
     private By pageIndicator = By.xpath("//button[text()='Prev']/following-sibling::span");
 
     public String getTableHeaderText() {
-        return getText(tablePageHeader);
+        return getText(driver, tablePageHeader);
     }
 
     public AdminPage clickAdminPageButton() {
         scroll(adminPageMenuButton);
         click(adminPageMenuButton);
-        return new AdminPage();
+        return new AdminPage(driver);
     }
 
     public boolean isAdminPageButtonEnabled() {
@@ -52,7 +56,7 @@ public class TablePage extends BasePage {
     }
 
     public String getPageIndicatorText() {
-        return getText(pageIndicator);
+        return getText(driver, pageIndicator);
     }
 
     public void clickPreviousButton() {
@@ -68,31 +72,31 @@ public class TablePage extends BasePage {
     public SearchPage clickSearchPageButton() {
         scroll(searchPageMenuButton);
         click(searchPageMenuButton);
-        return new SearchPage();
+        return new SearchPage(driver);
     }
 
     public FormPage clickFormPageButton() {
         scroll(formPageMenuButton);
         click(formPageMenuButton);
-        return new FormPage();
+        return new FormPage(driver);
     }
 
     public ProgressPage clickProgressPageButton() {
         scroll(progressPageMenuButton);
         click(progressPageMenuButton);
-        return new ProgressPage();
+        return new ProgressPage(driver);
     }
 
     public FramesPage clickFramesPageButton() {
         scroll(framesPageMenuButton);
         click(framesPageMenuButton);
-        return new FramesPage();
+        return new FramesPage(driver);
     }
 
     public LoginPage clickLogoutButton() {
         scroll(logoutMenuButton);
         click(logoutMenuButton);
-        return new LoginPage();
+        return new LoginPage(driver);
     }
 
     private By rowById(String id) {
@@ -119,15 +123,15 @@ public class TablePage extends BasePage {
         getRowById(id)
                 .findElement(By.xpath(".//button[text()='Edit']"))
                 .click();
-        setAlertText(username);
-        acceptAlert();
+        setAlertText(driver, username);
+        acceptAlert(driver);
 
         if (!isAlertPresent()) {
             return;
         }
 
-        setAlertText(status);
-        acceptAlert();
+        setAlertText(driver, status);
+        acceptAlert(driver);
     }
 
     private boolean isAlertPresent() {
@@ -144,16 +148,16 @@ public class TablePage extends BasePage {
         getRowById(id)
                 .findElement(By.xpath(".//button[text()='Edit']"))
                 .click();
-        dismissAlert();
+        dismissAlert(driver);
     }
 
     public void cancelStatusEdit(String id, String username) {
         getRowById(id)
                 .findElement(By.xpath(".//button[text()='Edit']"))
                 .click();
-        setAlertText(username);
-        acceptAlert();
-        dismissAlert();
+        setAlertText(driver, username);
+        acceptAlert(driver);
+        dismissAlert(driver);
     }
 
     public void deleteUser(String id) {
@@ -165,7 +169,7 @@ public class TablePage extends BasePage {
 
     public boolean userExists(String id) {
         return !driver.findElements(
-            By.xpath("//tr[td[normalize-space()='" + id + "']]")
+                By.xpath("//tr[td[normalize-space()='" + id + "']]")
         ).isEmpty();
     }
 }
