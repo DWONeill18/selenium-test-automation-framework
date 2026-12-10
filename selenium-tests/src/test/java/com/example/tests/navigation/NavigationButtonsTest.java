@@ -45,7 +45,7 @@ public class NavigationButtonsTest extends BaseTest {
         var formPage = loginAsTester();
         assertAdminPageButtonDisabled(formPage);
 
-        Assert.assertTrue(basePage.driver.findElements(
+        Assert.assertTrue(driver.findElements(
                         By.xpath("//*[normalize-space()='Restricted admin content']")).isEmpty(),
                 "Restricted admin content should not be present for a tester");
     }
@@ -121,8 +121,8 @@ public class NavigationButtonsTest extends BaseTest {
         var loginPage = formPage.clickLogoutButton();
         assertOnLoginPage(loginPage);
 
-        basePage.driver.navigate().refresh();
-        assertOnLoginPage(new LoginPage());
+        driver.navigate().refresh();
+        assertOnLoginPage(new LoginPage(driver));
     }
 
     @Test
