@@ -12,7 +12,7 @@ public class CountryDropDownTest extends BaseTest {
         var formPage = loginPage.login("admin", "admin123");
         formPage.selectUKFromDropDown();
 
-        Assert.assertTrue(DropDownUtility.isOptionSelected(formPage.countryDropdown, "UK"));
+        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "UK"));
     }
 
     @Test
@@ -20,7 +20,7 @@ public class CountryDropDownTest extends BaseTest {
         var formPage = loginPage.login("admin", "admin123");
         formPage.selectUSFromDropDown();
 
-        Assert.assertTrue(DropDownUtility.isOptionSelected(formPage.countryDropdown, "USA"));
+        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "USA"));
     }
 
     @Test
@@ -28,6 +28,6 @@ public class CountryDropDownTest extends BaseTest {
         var formPage = loginPage.login("admin", "admin123");
         formPage.selectIndiaFromDropDown();
 
-        Assert.assertTrue(DropDownUtility.isOptionSelected(formPage.countryDropdown, "India"));
+        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "India"));
     }
 }

@@ -2,6 +2,7 @@ package com.example.pages;
 
 import com.example.base.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -12,6 +13,9 @@ import static com.example.utils.DropDownUtility.selectByVisibleText;
 import static com.example.utils.GetUtility.getText;
 
 public class FormPage extends BasePage {
+    public FormPage(WebDriver driver) {
+        super(driver);
+    }
 
     private By adminPageMenuButton = By.cssSelector("[data-testid='nav-admin']");
     private By logoutMenuButton = By.cssSelector("[data-testid='logout']");
@@ -44,7 +48,7 @@ public class FormPage extends BasePage {
     public AdminPage clickAdminPageButton() {
         scroll(adminPageMenuButton);
         click(adminPageMenuButton);
-        return new AdminPage();
+        return new AdminPage(driver);
     }
 
     public boolean isAdminPageButtonEnabled() {
@@ -54,35 +58,35 @@ public class FormPage extends BasePage {
     public TablePage clickTablePageButton() {
         scroll(tablePageMenuButton);
         click(tablePageMenuButton);
-        return new TablePage();
+        return new TablePage(driver);
     }
 
     public SearchPage clickSearchPageButton() {
         scroll(searchPageMenuButton);
         click(searchPageMenuButton);
-        return new SearchPage();
+        return new SearchPage(driver);
     }
 
     public ProgressPage clickProgressPageButton() {
         scroll(progressPageMenuButton);
         click(progressPageMenuButton);
-        return new ProgressPage();
+        return new ProgressPage(driver);
     }
 
     public FramesPage clickFramesPageButton() {
         scroll(framesPageMenuButton);
         click(framesPageMenuButton);
-        return new FramesPage();
+        return new FramesPage(driver);
     }
 
     public LoginPage clickLogoutButton() {
         scroll(logoutMenuButton);
         click(logoutMenuButton);
-        return new LoginPage();
+        return new LoginPage(driver);
     }
 
     public String getFormHeaderText() {
-        return getText(formHeader);
+        return getText(driver, formHeader);
     }
 
     public void clickBrowserAlertCheckBox() {
@@ -102,7 +106,7 @@ public class FormPage extends BasePage {
     }
 
     public String getSubmissionText() {
-        return getText(formSubmissionText);
+        return getText(driver, formSubmissionText);
     }
 
     public boolean isSubmissionTextDisplayed() {
@@ -161,9 +165,9 @@ public class FormPage extends BasePage {
 
     public void clickSportCheckBox() {
         if (!find(sportsCheckBox).isSelected()) {
-        waitForElementToBeClickable(sportsCheckBox, 5);
-        scroll(sportsCheckBox);
-        click(sportsCheckBox);
+            waitForElementToBeClickable(sportsCheckBox, 5);
+            scroll(sportsCheckBox);
+            click(sportsCheckBox);
         }
     }
 
@@ -220,15 +224,15 @@ public class FormPage extends BasePage {
     }
 
     public void selectUKFromDropDown() {
-        selectByVisibleText(countryDropdown, "UK");
+        selectByVisibleText(driver, countryDropdown, "UK");
     }
 
     public void selectUSFromDropDown() {
-        selectByVisibleText(countryDropdown, "USA");
+        selectByVisibleText(driver, countryDropdown, "USA");
     }
 
     public void selectIndiaFromDropDown() {
-        selectByVisibleText(countryDropdown, "India");
+        selectByVisibleText(driver, countryDropdown, "India");
     }
 
     public void clickSubmitButton() {

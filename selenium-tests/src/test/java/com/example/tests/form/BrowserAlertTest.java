@@ -17,8 +17,8 @@ public class BrowserAlertTest extends BaseTest {
         }
         formsPage.clickSubmitButton();
         String expectedAlertText = "Form submitted successfully";
-        Assert.assertEquals(getAlertText(), expectedAlertText,
+        Assert.assertEquals(getAlertText(driver), expectedAlertText,
                 "\n Actual and Expected Messages Do Not Match \n");
-        acceptAlert();
+        acceptAlert(driver);
     }
 }

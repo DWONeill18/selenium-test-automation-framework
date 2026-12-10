@@ -12,6 +12,7 @@
   <properties>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
+    <selenium.version>4.54.0</selenium.version>
   </properties>
 
   <dependencies>
@@ -20,7 +21,14 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
-      <version>4.32.0</version>
+      <version>${selenium.version}</version>
+    </dependency>
+
+    <!-- Keep Selenium's CDP bindings aligned with the installed Chrome major version. -->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-devtools-v158</artifactId>
+      <version>${selenium.version}</version>
     </dependency>
 
     <!-- TestNG -->
