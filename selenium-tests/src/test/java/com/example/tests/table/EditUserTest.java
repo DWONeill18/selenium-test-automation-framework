@@ -239,4 +239,34 @@ public class EditUserTest extends BaseTest {
                 "First page user should not appear while still on second page");
     }
 
+    @Test
+    public void adminCanEditCancelDeleteAndPaginateTableWorkflowTest() {
+        var formPage = loginPage.login("admin", "admin123");
+        var tablePage = formPage.clickTablePageButton();
+        tablePage.clickNextButton();
+
+        Assert.assertTrue(tablePage.userExists("6"), "Expected user 6 on the second page");
+
+        tablePage.editUser("6", "Taylor", "Injured");
+        Assert.assertEquals(tablePage.getUsernameById("6"), "Taylor");
+        Assert.assertEquals(tablePage.getStatusById("6"), "Injured");
+
+        tablePage.cancelStatusEdit("6", "Taylor");
+        Assert.assertEquals(tablePage.getUsernameById("6"), "Taylor",
+                "Cancelling the follow-up status prompt should keep the edited username");
+        Assert.assertEquals(tablePage.getStatusById("6"), "Injured",
+                "Cancelling the follow-up status prompt should preserve the prior status");
+
+        tablePage.deleteUser("6");
+        Assert.assertFalse(tablePage.userExists("6"), "Deleted user should be removed from the current page");
+        Assert.assertTrue(tablePage.userExists("7"), "Other users on the page should remain");
+        Assert.assertEquals(tablePage.getPageIndicatorText(), "2/3",
+                "Pagination should remain on a valid page after deleting a row");
+
+        tablePage.clickNextButton();
+        Assert.assertEquals(tablePage.getPageIndicatorText(), "3/3");
+        Assert.assertTrue(tablePage.userExists("12"), "The final page should still contain the last user");
+        Assert.assertFalse(tablePage.userExists("7"), "The prior page's users should not appear on the last page");
+    }
+
 }
