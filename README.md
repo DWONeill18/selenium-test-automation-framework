@@ -106,6 +106,7 @@ The automation framework is located in `selenium-tests/` and uses:
 - Maven Surefire `3.2.5`
 - ChromeDriver through Selenium Manager
 - Headless Chrome for local and CI execution
+- TestNG class-level parallel execution with four worker threads
 
 ### Framework Design
 
@@ -134,12 +135,14 @@ The TestNG suite covers:
 - Role-based admin navigation
 - Navigation between form, table, search, progress, admin, and login pages
 - Form submission success messaging
+- Complete form submission journey: configure priority, interests, country, and alert behavior, then submit and verify the result and retained selections
 - Browser alert text and acceptance
 - Checkbox selection behavior
 - Radio button selection behavior
 - Country dropdown selection
 - Search behavior
 - Table pagination, user editing, and deletion
+- End-to-end table workflow: navigate to page two, edit a user, cancel a follow-up edit, delete the user, verify remaining rows and pagination, then navigate to the final page
 - Progress page behavior, including intermediate progress, completion, and restart
 - Reading expected text from the main document and both iframes
 - Failure screenshot capture
@@ -149,6 +152,8 @@ The suite is configured through:
 ```text
 selenium-tests/testng.xml
 ```
+
+TestNG runs test classes in parallel (`parallel="classes"`) with a thread count of four. Tests within a class remain grouped together, while separate feature classes can run concurrently. The form submission and table workflow tests exercise multi-step user journeys in addition to focused behavior checks.
 
 Maven Surefire runs that suite during:
 
