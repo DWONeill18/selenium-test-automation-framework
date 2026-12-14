@@ -4,6 +4,8 @@ import com.example.base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import java.util.List;
+
 import static com.example.utils.GetUtility.getText;
 
 public class AdminPage extends BasePage {
@@ -18,6 +20,7 @@ public class AdminPage extends BasePage {
 
     private By adminPageHeader = By.xpath("//*[@id=\"root\"]/div/div/h2");
     private By adminRestrictedText = By.xpath("//*[@id='root']/div/div/div");
+    private By restrictedContent = By.xpath("//*[normalize-space()='Restricted admin content']");
 
     public String getAdminHeaderText() {
         return getText(driver, adminPageHeader);
@@ -25,6 +28,10 @@ public class AdminPage extends BasePage {
 
     public String getAdminRestrictedText() {
         return getText(driver, adminRestrictedText);
+    }
+
+    public boolean isRestrictedContentDisplayed() {
+        return !driver.findElements(restrictedContent).isEmpty();
     }
 
     public TablePage clickTablePageButton() {
