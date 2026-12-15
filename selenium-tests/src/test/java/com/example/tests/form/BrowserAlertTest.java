@@ -4,8 +4,6 @@ import com.example.base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import static com.example.utils.SwitchToUtility.acceptAlert;
-import static com.example.utils.SwitchToUtility.getAlertText;
 
 public class BrowserAlertTest extends BaseTest {
 
@@ -17,8 +15,8 @@ public class BrowserAlertTest extends BaseTest {
         }
         formsPage.clickSubmitButton();
         String expectedAlertText = "Form submitted successfully";
-        Assert.assertEquals(getAlertText(driver), expectedAlertText,
+        Assert.assertEquals(formsPage.getBrowserAlertText(), expectedAlertText,
                 "\n Actual and Expected Messages Do Not Match \n");
-        acceptAlert(driver);
+        formsPage.acceptBrowserAlert();
     }
 }
