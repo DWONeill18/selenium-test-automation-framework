@@ -47,6 +47,7 @@ public class FormPage extends BasePage {
     private By formSubmissionText = By.xpath("//div[@data-testid='form-success']");
 
     private By fakeElement = By.id("fake-id");
+    private By restrictedContent = By.xpath("//*[normalize-space()='Restricted admin content']");
 
     public AdminPage clickAdminPageButton() {
         scroll(adminPageMenuButton);
@@ -56,6 +57,10 @@ public class FormPage extends BasePage {
 
     public boolean isAdminPageButtonEnabled() {
         return find(adminPageMenuButton).isEnabled();
+    }
+
+    public boolean isRestrictedContentDisplayed() {
+        return !driver.findElements(restrictedContent).isEmpty();
     }
 
     public TablePage clickTablePageButton() {
