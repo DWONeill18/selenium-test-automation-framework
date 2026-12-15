@@ -23,7 +23,6 @@ import java.time.Duration;
 public class BaseTest {
 
     protected WebDriver driver;
-    protected BasePage basePage;
     protected LoginPage loginPage;
     private String baseUrl = System.getProperty("baseUrl", "http://localhost:3000");
 
@@ -47,7 +46,6 @@ public class BaseTest {
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .until(ExpectedConditions.visibilityOfElementLocated(
                         By.cssSelector("[data-testid='username']")));
-        basePage = new BasePage(driver);
         loginPage = new LoginPage(driver);
     }
 
