@@ -1,7 +1,6 @@
 package com.example.tests.form;
 
 import com.example.base.BaseTest;
-import com.example.utils.DropDownUtility;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -25,7 +24,7 @@ public class FormDefaultsTest extends BaseTest {
                 "Music checkbox should not be selected by default");
         Assert.assertFalse(formPage.isCodingSelected(),
                 "Coding checkbox should not be selected by default");
-        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "UK"),
+        Assert.assertTrue(formPage.isCountrySelected("UK"),
                 "UK should be selected by default");
         Assert.assertFalse(formPage.isSubmissionTextDisplayed(),
                 "Submission message should not be visible before submitting");
