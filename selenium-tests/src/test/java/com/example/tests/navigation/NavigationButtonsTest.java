@@ -2,7 +2,6 @@ package com.example.tests.navigation;
 
 import com.example.base.BaseTest;
 import com.example.pages.*;
-import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -45,8 +44,7 @@ public class NavigationButtonsTest extends BaseTest {
         var formPage = loginAsTester();
         assertAdminPageButtonDisabled(formPage);
 
-        Assert.assertTrue(driver.findElements(
-                        By.xpath("//*[normalize-space()='Restricted admin content']")).isEmpty(),
+        Assert.assertFalse(formPage.isRestrictedContentDisplayed(),
                 "Restricted admin content should not be present for a tester");
     }
 
