@@ -9,7 +9,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+import static com.example.utils.DropDownUtility.getSelectedOption;
 import static com.example.utils.DropDownUtility.selectByVisibleText;
+import static com.example.utils.SwitchToUtility.acceptAlert;
+import static com.example.utils.SwitchToUtility.getAlertText;
 import static com.example.utils.GetUtility.getText;
 
 public class FormPage extends BasePage {
@@ -37,7 +40,7 @@ public class FormPage extends BasePage {
     private By codingCheckBox = By.xpath("//label[contains(.,'Coding')]//input[@type='checkbox']");
     private By musicCheckBox = By.xpath("//label[contains(.,'Music')]//input[@type='checkbox']");
 
-    public By countryDropdown = By.xpath("//h4[contains(.,'Country')]/following::select[1]");
+    private By countryDropdown = By.xpath("//h4[contains(.,'Country')]/following::select[1]");
 
     private By submitButton = By.xpath("//button[text()='Submit']");
 
@@ -235,9 +238,21 @@ public class FormPage extends BasePage {
         selectByVisibleText(driver, countryDropdown, "India");
     }
 
+    public boolean isCountrySelected(String country) {
+        return getSelectedOption(driver, countryDropdown).equals(country);
+    }
+
     public void clickSubmitButton() {
         scroll(submitButton);
         click(submitButton);
+    }
+
+    public String getBrowserAlertText() {
+        return getAlertText(driver);
+    }
+
+    public void acceptBrowserAlert() {
+        acceptAlert(driver);
     }
 
     public void clickFakeElement() {
