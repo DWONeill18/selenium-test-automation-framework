@@ -1,7 +1,6 @@
 package com.example.tests.form;
 
 import com.example.base.BaseTest;
-import com.example.utils.DropDownUtility;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -47,7 +46,7 @@ public class FormSubmissionTest extends BaseTest {
         Assert.assertTrue(formPage.isSportSelected());
         Assert.assertTrue(formPage.isCodingSelected());
         Assert.assertTrue(formPage.isMusicSelected());
-        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "USA"));
+        Assert.assertTrue(formPage.isCountrySelected("USA"));
         Assert.assertFalse(formPage.isBrowserAlertCheckBoxSelected());
 
         formPage.clickSubmitButton();
@@ -59,6 +58,6 @@ public class FormSubmissionTest extends BaseTest {
         Assert.assertTrue(formPage.isSportSelected());
         Assert.assertTrue(formPage.isCodingSelected());
         Assert.assertTrue(formPage.isMusicSelected());
-        Assert.assertTrue(DropDownUtility.isOptionSelected(driver, formPage.countryDropdown, "USA"));
+        Assert.assertTrue(formPage.isCountrySelected("USA"));
     }
 }
