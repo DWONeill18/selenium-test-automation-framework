@@ -16,17 +16,12 @@ import static com.example.utils.SwitchToUtility.getAlertText;
 import static com.example.utils.GetUtility.getText;
 
 public class FormPage extends BasePage {
+    private final PageNavigation navigation;
+
     public FormPage(WebDriver driver) {
         super(driver);
+        this.navigation = new PageNavigation(driver);
     }
-
-    private By adminPageMenuButton = By.cssSelector("[data-testid='nav-admin']");
-    private By logoutMenuButton = By.cssSelector("[data-testid='logout']");
-    private By tablePageMenuButton = By.cssSelector("[data-testid='nav-table']");
-    private By searchPageMenuButton = By.cssSelector("[data-testid='nav-search']");
-    private By formPageMenuButton = By.cssSelector("[data-testid='nav-form']");
-    private By progressPageMenuButton = By.cssSelector("[data-testid='nav-progress']");
-    private By framesPageMenuButton = By.cssSelector("[data-testid='nav-frames']");
 
     private By formHeader = By.xpath("//*[@id=\"root\"]/div/div/h2");
 
@@ -50,13 +45,11 @@ public class FormPage extends BasePage {
     private By restrictedContent = By.xpath("//*[normalize-space()='Restricted admin content']");
 
     public AdminPage clickAdminPageButton() {
-        scroll(adminPageMenuButton);
-        click(adminPageMenuButton);
-        return new AdminPage(driver);
+        return navigation.openAdmin();
     }
 
     public boolean isAdminPageButtonEnabled() {
-        return find(adminPageMenuButton).isEnabled();
+        return navigation.isAdminButtonEnabled();
     }
 
     public boolean isRestrictedContentDisplayed() {
@@ -64,33 +57,23 @@ public class FormPage extends BasePage {
     }
 
     public TablePage clickTablePageButton() {
-        scroll(tablePageMenuButton);
-        click(tablePageMenuButton);
-        return new TablePage(driver);
+        return navigation.openTable();
     }
 
     public SearchPage clickSearchPageButton() {
-        scroll(searchPageMenuButton);
-        click(searchPageMenuButton);
-        return new SearchPage(driver);
+        return navigation.openSearch();
     }
 
     public ProgressPage clickProgressPageButton() {
-        scroll(progressPageMenuButton);
-        click(progressPageMenuButton);
-        return new ProgressPage(driver);
+        return navigation.openProgress();
     }
 
     public FramesPage clickFramesPageButton() {
-        scroll(framesPageMenuButton);
-        click(framesPageMenuButton);
-        return new FramesPage(driver);
+        return navigation.openFrames();
     }
 
     public LoginPage clickLogoutButton() {
-        scroll(logoutMenuButton);
-        click(logoutMenuButton);
-        return new LoginPage(driver);
+        return navigation.logout();
     }
 
     public String getFormHeaderText() {
