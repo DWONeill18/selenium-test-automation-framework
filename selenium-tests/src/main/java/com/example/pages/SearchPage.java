@@ -14,8 +14,11 @@ import static com.example.utils.GetUtility.getAttribute;
 import static com.example.utils.GetUtility.getText;
 
 public class SearchPage extends BasePage {
+    private final PageNavigation navigation;
+
     public SearchPage(WebDriver driver) {
         super(driver);
+        this.navigation = new PageNavigation(driver);
     }
 
     private By searchBox = By.id("nav-search");
@@ -35,13 +38,6 @@ public class SearchPage extends BasePage {
     private By pageHeader = By.xpath("//*[@id=\"root\"]/div/div/h2");
     private By formHeader = By.xpath("//*[@id=\"root\"]/div/div/div[1]/h4");
 
-    private By adminPageMenuButton = By.cssSelector("[data-testid='nav-admin']");
-    private By logoutMenuButton = By.cssSelector("[data-testid='logout']");
-    private By tablePageMenuButton = By.cssSelector("[data-testid='nav-table']");
-    private By formPageMenuButton = By.cssSelector("[data-testid='nav-form']");
-    private By progressPageMenuButton = By.cssSelector("[data-testid='nav-progress']");
-    private By framesPageMenuButton = By.cssSelector("[data-testid='nav-frames']");
-
     public String getSearchPageHeader() {
         return getText(driver, pageHeader);
     }
@@ -51,43 +47,31 @@ public class SearchPage extends BasePage {
     }
 
     public AdminPage clickAdminPageButton() {
-        scroll(adminPageMenuButton);
-        click(adminPageMenuButton);
-        return new AdminPage(driver);
+        return navigation.openAdmin();
     }
 
     public boolean isAdminPageButtonEnabled() {
-        return find(adminPageMenuButton).isEnabled();
+        return navigation.isAdminButtonEnabled();
     }
 
     public TablePage clickTablePageButton() {
-        scroll(tablePageMenuButton);
-        click(tablePageMenuButton);
-        return new TablePage(driver);
+        return navigation.openTable();
     }
 
     public FormPage clickFormPageButton() {
-        scroll(formPageMenuButton);
-        click(formPageMenuButton);
-        return new FormPage(driver);
+        return navigation.openForm();
     }
 
     public ProgressPage clickProgressPageButton() {
-        scroll(progressPageMenuButton);
-        click(progressPageMenuButton);
-        return new ProgressPage(driver);
+        return navigation.openProgress();
     }
 
     public FramesPage clickFramesPageButton() {
-        scroll(framesPageMenuButton);
-        click(framesPageMenuButton);
-        return new FramesPage(driver);
+        return navigation.openFrames();
     }
 
     public LoginPage clickLogoutButton() {
-        scroll(logoutMenuButton);
-        click(logoutMenuButton);
-        return new LoginPage(driver);
+        return navigation.logout();
     }
 
     public void clickSearchButton() {
