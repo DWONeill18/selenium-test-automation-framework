@@ -20,6 +20,20 @@ public class PriorityRadioButtonsTest extends BaseTest {
     }
 
     @Test
+    public void switchFromHighBackToLowPriorityTest() {
+        var formPage = loginPage.login("admin", "admin123");
+        formPage.clickHighPriorityRadioButton();
+        formPage.clickLowPriorityRadioButton();
+
+        Assert.assertTrue(formPage.isLowPriorityButtonSelected(),
+                "Low priority should be selected after switching back from high");
+        Assert.assertFalse(formPage.isMediumPriorityRadioButtonSelected(),
+                "Medium priority should not be selected");
+        Assert.assertFalse(formPage.isHighPriorityRadioButtonSelected(),
+                "High priority should no longer be selected");
+    }
+
+    @Test
     public void selectMediumPriorityRadioButtonTest() {
         var formPage = loginPage.login("admin", "admin123");
         formPage.clickMediumPriorityRadioButton();
