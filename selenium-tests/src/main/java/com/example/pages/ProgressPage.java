@@ -61,15 +61,7 @@ public class ProgressPage extends BasePage {
         click(startProgressButton);
     }
 
-    public String getStartButtonTextBeforeClick() {
-        return getText(driver, startProgressButton);
-    }
-
-    public String getStartButtonTextAfterClick() {
-        return getText(driver, startProgressButton);
-    }
-
-    public String getStartButtonTextAt100Percent() {
+    public String getStartButtonText() {
         return getText(driver, startProgressButton);
     }
 

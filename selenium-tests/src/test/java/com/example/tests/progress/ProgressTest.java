@@ -13,7 +13,7 @@ public class ProgressTest extends BaseTest {
 
         Assert.assertEquals(progressPage.getProgressPageHeader(), "Progress");
         Assert.assertEquals(progressPage.getProgressValue(2), "0%");
-        Assert.assertEquals(progressPage.getStartButtonTextBeforeClick(), "Start");
+        Assert.assertEquals(progressPage.getStartButtonText(), "Start");
     }
 
     @Test
@@ -33,7 +33,7 @@ public class ProgressTest extends BaseTest {
         progressPage.clickStartButton();
 
         Assert.assertEquals(progressPage.waitForProgressToComplete(120), "100%");
-        Assert.assertEquals(progressPage.getStartButtonTextAt100Percent(), "Start again");
+        Assert.assertEquals(progressPage.getStartButtonText(), "Start again");
     }
 
     @Test
@@ -42,14 +42,14 @@ public class ProgressTest extends BaseTest {
         progressPage.clickStartButton();
 
         Assert.assertEquals(progressPage.waitForProgressToComplete(120), "100%");
-        Assert.assertEquals(progressPage.getStartButtonTextAt100Percent(), "Start again");
+        Assert.assertEquals(progressPage.getStartButtonText(), "Start again");
 
         progressPage.clickStartButton();
         Assert.assertTrue(progressPage.waitForStartButtonTextToContain(5, "In progress")
                 .contains("In progress"));
         assertIntermediatePercentage(progressPage.waitForIntermediateProgress(10));
         Assert.assertEquals(progressPage.waitForProgressToComplete(120), "100%");
-        Assert.assertEquals(progressPage.getStartButtonTextAt100Percent(), "Start again");
+        Assert.assertEquals(progressPage.getStartButtonText(), "Start again");
     }
 
     private ProgressPage openProgressPage() {
