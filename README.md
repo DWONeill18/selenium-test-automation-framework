@@ -47,6 +47,14 @@ The app gives the Selenium framework several UI patterns to exercise without nee
         |   |-- pages/
         |   `-- utils/
         `-- test/java/com/example/tests/
+            |-- form/
+            |-- frames/
+            |-- login/
+            |-- navigation/
+            |-- progress/
+            |-- screenshot/
+            |-- search/
+            `-- table/
 ```
 
 ## Prerequisites
@@ -133,7 +141,7 @@ The TestNG suite covers:
 - Valid tester login
 - Invalid login error handling
 - Role-based admin navigation
-- Navigation between form, table, search, progress, admin, and login pages
+- Navigation between form, table, search, progress, frames, admin, and login pages
 - Form submission success messaging
 - Complete form submission journey: configure priority, interests, country, and alert behavior, then submit and verify the result and retained selections
 - Browser alert text and acceptance
@@ -152,6 +160,8 @@ The suite is configured through:
 ```text
 selenium-tests/testng.xml
 ```
+
+All 15 test classes under `src/test/java/com/example/tests/` are listed in the suite.
 
 TestNG runs test classes in parallel (`parallel="classes"`) with a thread count of four. Tests within a class remain grouped together, while separate feature classes can run concurrently. The form submission and table workflow tests exercise multi-step user journeys in addition to focused behavior checks.
 
