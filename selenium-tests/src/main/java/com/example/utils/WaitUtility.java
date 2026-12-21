@@ -15,7 +15,7 @@ public class WaitUtility {
 
     private static final Duration POLLING_INTERVAL = Duration.ofMillis(250);
 
-    public static WebDriverWait webDriverWait(WebDriver driver, int seconds) {
+    public static FluentWait<WebDriver> webDriverWait(WebDriver driver, int seconds) {
         return new WebDriverWait(driver, Duration.ofSeconds(seconds))
                 .pollingEvery(POLLING_INTERVAL)
                 .ignoring(StaleElementReferenceException.class);
