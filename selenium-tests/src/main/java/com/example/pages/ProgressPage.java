@@ -18,7 +18,7 @@ public class ProgressPage extends BasePage {
         this.navigation = new PageNavigation(driver);
     }
 
-    private final By progressHeader = By.xpath("/html/body/div/div/section/h2");
+    private final By progressHeader = By.cssSelector("section h2");
 
     private final By startProgressButton = By.cssSelector("[data-testid='start-progress']");
     private final By progressValue = By.cssSelector("[data-testid='progress-value']");
