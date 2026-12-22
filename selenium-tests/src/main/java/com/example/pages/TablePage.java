@@ -23,11 +23,10 @@ public class TablePage extends BasePage {
         this.navigation = new PageNavigation(driver);
     }
 
-    private By tablePageHeader = By.xpath("//*[@id=\"root\"]/div/div/h2");
-
-    private By previousButton = By.xpath("//button[text()='Prev']");
-    private By nextButton = By.xpath("//button[text()='Next']");
-    private By pageIndicator = By.xpath("//button[text()='Prev']/following-sibling::span");
+    private final By tablePageHeader = By.cssSelector("h2");
+    private final By previousButton = By.xpath("//button[normalize-space()='Prev']");
+    private final By nextButton = By.xpath("//button[normalize-space()='Next']");
+    private final By pageIndicator = By.xpath("//button[normalize-space()='Prev']/following-sibling::span[1]");
 
     public String getTableHeaderText() {
         return getText(driver, tablePageHeader);
@@ -54,13 +53,17 @@ public class TablePage extends BasePage {
     }
 
     public void clickPreviousButton() {
+        String oldPage = getPageIndicatorText();
         scroll(previousButton);
         click(previousButton);
+        waitUntil(d -> !d.findElement(pageIndicator).getText().equals(oldPage));
     }
 
     public void clickNextButton() {
+        String oldPage = getPageIndicatorText();
         scroll(nextButton);
         click(nextButton);
+        waitUntil(d -> !d.findElement(pageIndicator).getText().equals(oldPage));
     }
 
     public SearchPage clickSearchPageButton() {
@@ -88,7 +91,7 @@ public class TablePage extends BasePage {
     }
 
     private WebElement getRowById(String id) {
-        return driver.findElement(rowById(id));
+        return waitForVisible(rowById(id));
     }
 
     public String getUsernameById(String id) {
@@ -146,15 +149,14 @@ public class TablePage extends BasePage {
 
     public void deleteUser(String id) {
         getRowById(id)
-                .findElement(By.xpath(".//button[text()='Delete']"))
+                .findElement(By.xpath(".//button[normalize-space()='Delete']"))
                 .click();
+        waitUntil(d -> d.findElements(rowById(id)).isEmpty());
     }
 
 
     public boolean userExists(String id) {
-        return !driver.findElements(
-                By.xpath("//tr[td[normalize-space()='" + id + "']]")
-        ).isEmpty();
+        return !driver.findElements(rowById(id)).isEmpty();
     }
 }
 

@@ -1,7 +1,7 @@
 package com.example.tests.table;
 
 import com.example.base.BaseTest;
-import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -42,7 +42,7 @@ public class EditUserTest extends BaseTest {
         var formPage = loginPage.login("admin", "admin123");
         var tablePage = formPage.clickTablePageButton();
 
-        Assert.expectThrows(NoSuchElementException.class,
+        Assert.expectThrows(TimeoutException.class,
                 () -> tablePage.editUser("999", "David", "Injured"));
     }
 
@@ -51,7 +51,7 @@ public class EditUserTest extends BaseTest {
         var formPage = loginPage.login("admin", "admin123");
         var tablePage = formPage.clickTablePageButton();
 
-        Assert.expectThrows(NoSuchElementException.class,
+        Assert.expectThrows(TimeoutException.class,
                 () -> tablePage.deleteUser("999"));
     }
 
