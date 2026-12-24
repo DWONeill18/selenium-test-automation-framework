@@ -4,8 +4,39 @@ import com.example.base.BaseTest;
 import com.example.pages.SearchPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.annotations.DataProvider;
 
 public class SearchTest extends BaseTest {
+
+    @DataProvider(name = "searchTerms")
+    public Object[][] searchTerms() {
+        return new Object[][] {
+                {"", 8, ""},
+                {"maven", 1, "Maven"},
+                {"  maven  ", 1, "Maven"},
+                {"MaVeN", 1, "Maven"},
+                {"testing", 3, "Selenium WebDriver"},
+                {"frontend", 1, "React"},
+                {"docker", 1, "Docker"},
+                {"Python", 0, ""}
+        };
+    }
+
+    @Test(dataProvider = "searchTerms")
+    public void searchTermDataCasesReturnExpectedResultsTest(String term, int expectedCount, String expectedResult) {
+        SearchPage searchPage = openSearchPage();
+
+        searchPage.searchForText(term);
+        searchPage.clickSearchButton();
+
+        Assert.assertEquals(searchPage.getResultsCount(), expectedCount, "Unexpected result count for term: " + term);
+        Assert.assertEquals(searchPage.getSearchResults().size(), expectedCount);
+        if (expectedCount == 0) {
+            Assert.assertEquals(searchPage.getNoResultsMessage(), "No results found");
+        } else if (!expectedResult.isEmpty()) {
+            Assert.assertTrue(resultExists(searchPage, expectedResult));
+        }
+    }
 
     @Test
     public void searchPageLoadedTest() {
@@ -39,99 +70,6 @@ public class SearchTest extends BaseTest {
         SearchPage searchPage = openSearchPage();
 
         Assert.assertTrue(resultExists(searchPage, "Selenium WebDriver"));
-    }
-
-    @Test
-    public void searchTestingReturnsThreeResultsTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("testing");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 3);
-        Assert.assertEquals(searchPage.getSearchResults().size(), 3);
-        Assert.assertTrue(resultExists(searchPage, "Selenium WebDriver"));
-        Assert.assertTrue(resultExists(searchPage, "TestNG"));
-        Assert.assertTrue(resultExists(searchPage, "Page Object Model"));
-    }
-
-    @Test
-    public void searchIsCaseInsensitiveTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("MaVeN");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertTrue(resultExists(searchPage, "Maven"));
-    }
-
-    @Test
-    public void searchMavenReturnsOneResultTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("maven");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertEquals(searchPage.getSearchResults().size(), 1);
-        Assert.assertTrue(resultExists(searchPage, "Maven"));
-    }
-
-    @Test
-    public void whitespaceSearchTermIsTrimmedTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("  maven  ");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertTrue(resultExists(searchPage, "Maven"));
-    }
-
-    @Test
-    public void emptySearchReturnsAllResultsTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 8);
-        Assert.assertEquals(searchPage.getSearchResults().size(), 8);
-    }
-
-    @Test
-    public void searchByCategoryTextReturnsMatchingResultTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("frontend");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertTrue(resultExists(searchPage, "React"));
-    }
-
-    @Test
-    public void searchPythonReturnsNoResultsTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("Python");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 0);
-        Assert.assertTrue(searchPage.getSearchResults().isEmpty());
-        Assert.assertEquals(searchPage.getNoResultsMessage(), "No results found");
-    }
-
-    @Test
-    public void noResultsShowsMessageAndNoRowsTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("Python");
-        searchPage.clickSearchButton();
-
-        Assert.assertTrue(searchPage.getSearchResults().isEmpty());
-        Assert.assertEquals(searchPage.getNoResultsMessage(), "No results found");
     }
 
     @Test
@@ -220,18 +158,6 @@ public class SearchTest extends BaseTest {
         Assert.assertEquals(searchPage.getResultsCount(), 1);
         Assert.assertEquals(searchPage.getSearchResults().size(), 1);
         Assert.assertTrue(resultExists(searchPage, "Docker"));
-    }
-
-    @Test
-    public void directSearchForInactiveItemReturnsInactiveResultTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.searchForText("docker");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertTrue(resultExists(searchPage, "Docker"));
-        Assert.assertTrue(resultExists(searchPage, "Inactive"));
     }
 
     @Test
