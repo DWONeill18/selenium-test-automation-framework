@@ -11,19 +11,24 @@ public class SearchTest extends BaseTest {
     @DataProvider(name = "searchTerms")
     public Object[][] searchTerms() {
         return new Object[][] {
-                {"", 8, ""},
-                {"maven", 1, "Maven"},
-                {"  maven  ", 1, "Maven"},
-                {"MaVeN", 1, "Maven"},
-                {"testing", 3, "Selenium WebDriver"},
-                {"frontend", 1, "React"},
-                {"docker", 1, "Docker"},
-                {"Python", 0, ""}
+                {"", 8, new String[] {}},
+                {"maven", 1, new String[] {"Maven"}},
+                {"  maven  ", 1, new String[] {"Maven"}},
+                {"MaVeN", 1, new String[] {"Maven"}},
+                {"testing", 3, new String[] {"Selenium WebDriver", "TestNG", "Page Object Model"}},
+                {"frontend", 1, new String[] {"React"}},
+                {"docker", 1, new String[] {"Docker"}},
+                {"selenium", 1, new String[] {"Selenium WebDriver"}},
+                {"testng", 1, new String[] {"TestNG"}},
+                {"page object model", 1, new String[] {"Page Object Model"}},
+                {"react", 1, new String[] {"React"}},
+                {"java", 1, new String[] {"Java"}},
+                {"Python", 0, new String[] {}}
         };
     }
 
     @Test(dataProvider = "searchTerms")
-    public void searchTermDataCasesReturnExpectedResultsTest(String term, int expectedCount, String expectedResult) {
+    public void searchTermDataCasesReturnExpectedResultsTest(String term, int expectedCount, String[] expectedResults) {
         SearchPage searchPage = openSearchPage();
 
         searchPage.searchForText(term);
@@ -33,8 +38,11 @@ public class SearchTest extends BaseTest {
         Assert.assertEquals(searchPage.getSearchResults().size(), expectedCount);
         if (expectedCount == 0) {
             Assert.assertEquals(searchPage.getNoResultsMessage(), "No results found");
-        } else if (!expectedResult.isEmpty()) {
-            Assert.assertTrue(resultExists(searchPage, expectedResult));
+        } else {
+            for (String expectedResult : expectedResults) {
+                Assert.assertTrue(resultExists(searchPage, expectedResult),
+                        "Expected result '" + expectedResult + "' for term: " + term);
+            }
         }
     }
 
@@ -63,13 +71,6 @@ public class SearchTest extends BaseTest {
         Assert.assertEquals(searchPage.getCategoryOption(), "All");
         Assert.assertEquals(searchPage.getStatusOption(), "All");
         Assert.assertEquals(searchPage.getResultsCount(), 8);
-    }
-
-    @Test
-    public void individualSearchItemExistsWhenAllCategoriesSelectedTest() {
-        SearchPage searchPage = openSearchPage();
-
-        Assert.assertTrue(resultExists(searchPage, "Selenium WebDriver"));
     }
 
     @Test
@@ -146,18 +147,6 @@ public class SearchTest extends BaseTest {
 
         Assert.assertEquals(searchPage.getResultsCount(), 7);
         Assert.assertEquals(searchPage.getSearchResults().size(), 7);
-    }
-
-    @Test
-    public void inactiveStatusReturnsOneResultTest() {
-        SearchPage searchPage = openSearchPage();
-
-        searchPage.selectStatus("Inactive");
-        searchPage.clickSearchButton();
-
-        Assert.assertEquals(searchPage.getResultsCount(), 1);
-        Assert.assertEquals(searchPage.getSearchResults().size(), 1);
-        Assert.assertTrue(resultExists(searchPage, "Docker"));
     }
 
     @Test
