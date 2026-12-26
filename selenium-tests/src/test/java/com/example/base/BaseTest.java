@@ -8,6 +8,8 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.io.FileHandler;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -29,16 +31,29 @@ public class BaseTest {
 
     @BeforeMethod
     public void loadApplication() {
-        ChromeOptions options = new  ChromeOptions();
-        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--window-size=1920,1080");
-        if (System.getenv("GITHUB_ACTIONS") != null) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-        }
+        String browser = System.getProperty("browser", "chrome").toLowerCase();
+        boolean headless = Boolean.parseBoolean(System.getProperty("headless",
+                System.getenv("GITHUB_ACTIONS") == null ? "false" : "true"));
 
-        driver = new ChromeDriver(options);
+        switch (browser) {
+            case "chrome" -> {
+                ChromeOptions options = new ChromeOptions();
+                options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+                options.addArguments("--window-size=1920,1080");
+                if (headless) {
+                    options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
+                }
+                driver = new ChromeDriver(options);
+            }
+            case "firefox" -> {
+                FirefoxOptions options = new FirefoxOptions();
+                options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+                options.addArguments("--width=1920", "--height=1080");
+                if (headless) options.addArguments("-headless");
+                driver = new FirefoxDriver(options);
+            }
+            default -> throw new IllegalArgumentException("Unsupported browser: " + browser + ". Use chrome or firefox.");
+        }
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
         driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(10));
 
