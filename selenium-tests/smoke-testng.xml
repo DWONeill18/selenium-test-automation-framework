@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Browser Smoke Suite" parallel="false">
+  <test name="Critical browser path">
+    <classes>
+      <class name="com.example.tests.smoke.BrowserSmokeTest"/>
+    </classes>
+  </test>
+</suite>
