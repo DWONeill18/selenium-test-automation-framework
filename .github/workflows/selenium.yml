@@ -38,6 +38,14 @@ jobs:
       - name: Wait for React app
         run: npx wait-on http://localhost:3000
 
+      - name: Run Chrome browser smoke tests
+        working-directory: ./selenium-tests
+        run: mvn -Pbrowser-smoke test -Dbrowser=chrome -Dheadless=true
+
+      - name: Run Firefox browser smoke tests
+        working-directory: ./selenium-tests
+        run: mvn -Pbrowser-smoke test -Dbrowser=firefox -Dheadless=true
+
       - name: Run Selenium TestNG tests
         working-directory: ./selenium-tests
         run: mvn clean test
