@@ -40,6 +40,7 @@ The app gives the Selenium framework several UI patterns to exercise without nee
 `-- selenium-tests/                  # Java Selenium TestNG framework
     |-- pom.xml
     |-- testng.xml
+    |-- smoke-testng.xml
     |-- resources/screenshots/
     `-- src/
         |-- main/java/com/example/
@@ -54,6 +55,7 @@ The app gives the Selenium framework several UI patterns to exercise without nee
             |-- progress/
             |-- screenshot/
             |-- search/
+            |-- smoke/
             `-- table/
 ```
 
@@ -104,16 +106,31 @@ cd selenium-tests
 mvn clean test -DbaseUrl=https://your-environment.example.com
 ```
 
+The full suite uses Chrome by default. Select Firefox or enable headless mode with system properties:
+
+```powershell
+cd selenium-tests
+mvn clean test -Dbrowser=firefox -Dheadless=true
+```
+
+To run the smaller browser smoke suite from `smoke-testng.xml` instead of the full suite:
+
+```powershell
+cd selenium-tests
+mvn -Pbrowser-smoke clean test -Dbrowser=chrome -Dheadless=true
+mvn -Pbrowser-smoke clean test -Dbrowser=firefox -Dheadless=true
+```
+
 ## Test Framework
 
 The automation framework is located in `selenium-tests/` and uses:
 
 - Java
-- Selenium WebDriver `4.32.0`
+- Selenium WebDriver `4.54.0`
 - TestNG `7.10.2`
 - Maven Surefire `3.2.5`
-- ChromeDriver through Selenium Manager
-- Headless Chrome for local and CI execution
+- Chrome and Firefox WebDriver through Selenium Manager
+- Headless or headed browser execution, controlled with the `headless` system property
 - TestNG class-level parallel execution with four worker threads
 
 ### Framework Design
@@ -154,6 +171,7 @@ The TestNG suite covers:
 - Progress page behavior, including intermediate progress, completion, and restart
 - Reading expected text from the main document and both iframes
 - Failure screenshot capture
+- Critical login and navigation smoke coverage in the separate `BrowserSmokeTest`
 
 The suite is configured through:
 
@@ -162,6 +180,8 @@ selenium-tests/testng.xml
 ```
 
 All 15 test classes under `src/test/java/com/example/tests/` are listed in the suite.
+
+The `browser-smoke` Maven profile uses `smoke-testng.xml` to run `BrowserSmokeTest` separately against Chrome or Firefox. It checks admin login and navigation to the form, table, and search sections.
 
 TestNG runs test classes in parallel (`parallel="classes"`) with a thread count of four. Tests within a class remain grouped together, while separate feature classes can run concurrently. The form submission and table workflow tests exercise multi-step user journeys in addition to focused behavior checks.
 
