@@ -6,6 +6,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.logging.LogEntry;
+import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -18,8 +21,14 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import java.io.File;
+import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Date;
+import java.util.List;
 import java.time.Duration;
+import java.util.logging.Level;
 
 
 public class BaseTest {
@@ -40,6 +49,9 @@ public class BaseTest {
                 ChromeOptions options = new ChromeOptions();
                 options.setPageLoadStrategy(PageLoadStrategy.EAGER);
                 options.addArguments("--window-size=1920,1080");
+                LoggingPreferences loggingPreferences = new LoggingPreferences();
+                loggingPreferences.enable(LogType.BROWSER, Level.ALL);
+                options.setCapability("goog:loggingPrefs", loggingPreferences);
                 if (headless) {
                     options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
                 }
@@ -70,6 +82,10 @@ public class BaseTest {
             if (ITestResult.FAILURE == testResult.getStatus() && driver != null) {
                 File destination = captureScreenshot(testResult.getName());
                 System.out.println("Screenshot located at: " + destination.getAbsolutePath());
+                File browserLog = captureBrowserLogs(testResult.getName());
+                if (browserLog != null) {
+                    System.out.println("Browser log located at: " + browserLog.getAbsolutePath());
+                }
             }
         } finally {
             if (driver != null) {
@@ -103,6 +119,36 @@ public class BaseTest {
                 "/resources/screenshots/(" +
                 java.time.LocalDate.now() + ")" +
                 screenshotName + ".png");
+    }
+
+    private File captureBrowserLogs(String testName) {
+        try {
+            List<LogEntry> entries = driver.manage().logs().get(LogType.BROWSER).getAll();
+            File destination = new File(getFailureArtifactsDirectory(), safeFileName(testName) + "-browser.log");
+            try (BufferedWriter writer = Files.newBufferedWriter(destination.toPath(), StandardCharsets.UTF_8)) {
+                for (LogEntry entry : entries) {
+                    writer.write(new Date(entry.getTimestamp()) + " " + entry.getLevel() + " " + entry.getMessage());
+                    writer.newLine();
+                }
+            }
+            return destination;
+        } catch (RuntimeException | IOException exception) {
+            System.err.println("Unable to capture browser logs for " + testName + ": " + exception.getMessage());
+            return null;
+        }
+    }
+
+    private File getFailureArtifactsDirectory() {
+        File directory = new File(System.getProperty("user.dir"),
+                "target/failure-artifacts/" + safeFileName(System.getProperty("browser", "chrome")));
+        if (!directory.exists() && !directory.mkdirs()) {
+            throw new RuntimeException("Unable to create failure artifacts directory: " + directory.getAbsolutePath());
+        }
+        return directory;
+    }
+
+    private String safeFileName(String name) {
+        return name.replaceAll("[^a-zA-Z0-9._-]", "_");
     }
 
 }
