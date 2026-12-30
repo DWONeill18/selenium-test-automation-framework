@@ -187,6 +187,26 @@ The `browser-smoke` Maven profile uses `smoke-testng.xml` to run `BrowserSmokeTe
 
 TestNG runs test classes in parallel (`parallel="classes"`) with a thread count of four. Tests within a class remain grouped together, while separate feature classes can run concurrently. The form submission and table workflow tests exercise multi-step user journeys in addition to focused behavior checks.
 
+Run these commands from `selenium-tests/` with the React app running at `http://localhost:3000`. The `-Dtest` option selects the listed class or classes instead of the full suite.
+
+| Feature | Test class | Command |
+| --- | --- | --- |
+| Login and invalid credentials | `LoginTest` | `mvn test -Dtest=LoginTest` |
+| Page navigation and role access | `NavigationButtonsTest` | `mvn test -Dtest=NavigationButtonsTest` |
+| Form defaults | `FormDefaultsTest` | `mvn test -Dtest=FormDefaultsTest` |
+| Form submission and retained selections | `FormSubmissionTest` | `mvn test -Dtest=FormSubmissionTest` |
+| Browser alert and alert toggle | `BrowserAlertTest`, `BrowserAlertCheckBoxTest` | `mvn test -Dtest=BrowserAlertTest,BrowserAlertCheckBoxTest` |
+| Interest checkboxes | `HobbyCheckBoxTest` | `mvn test -Dtest=HobbyCheckBoxTest` |
+| Priority radio buttons | `PriorityRadioButtonsTest` | `mvn test -Dtest=PriorityRadioButtonsTest` |
+| Country dropdown | `CountryDropDownTest` | `mvn test -Dtest=CountryDropDownTest` |
+| Search filters and results | `SearchTest` | `mvn test -Dtest=SearchTest` |
+| Table pagination | `TablePaginationTest` | `mvn test -Dtest=TablePaginationTest` |
+| Table editing and deletion | `EditUserTest` | `mvn test -Dtest=EditUserTest` |
+| Progress bar | `ProgressTest` | `mvn test -Dtest=ProgressTest` |
+| Main document and iframe content | `FramesTest` | `mvn test -Dtest=FramesTest` |
+| Failure screenshot capture | `CaptureFailedScreenshotTest` | `mvn test -Dtest=CaptureFailedScreenshotTest` |
+| Chrome or Firefox critical-path smoke check | `BrowserSmokeTest` | `mvn -Pbrowser-smoke test -Dbrowser=chrome -Dheadless=true` |
+
 Maven Surefire runs that suite during:
 
 ```text
