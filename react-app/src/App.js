@@ -117,10 +117,12 @@ function LoginPage({ onLogin }) {
 
         {error && <div data-testid="login-error" style={{ color: "#f87171", textAlign: "center" }}>{error}</div>}
 
-        <input data-testid="username" placeholder="Username" value={username}
+        <label htmlFor="username">Username</label>
+        <input id="username" data-testid="username" autoComplete="username" placeholder="Username" value={username}
           onChange={(e) => setUsername(e.target.value)} style={inputStyle} />
 
-        <input data-testid="password" type="password" placeholder="Password" value={password}
+        <label htmlFor="password">Password</label>
+        <input id="password" data-testid="password" type="password" autoComplete="current-password" placeholder="Password" value={password}
           onChange={(e) => setPassword(e.target.value)} style={inputStyle} />
 
         <button data-testid="login-btn" onClick={submit} style={primaryBtn}>Login</button>
