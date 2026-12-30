@@ -2,6 +2,7 @@
 <suite name="Selenium Test Suite" parallel="classes" thread-count="4">
   <test name="All Tests">
     <classes>
+      <class name="com.example.tests.accessibility.AccessibilityChecksTest"/>
       <class name="com.example.tests.form.BrowserAlertCheckBoxTest"/>
       <class name="com.example.tests.form.BrowserAlertTest"/>
       <class name="com.example.tests.form.CountryDropDownTest"/>
