@@ -49,6 +49,7 @@ The app gives the Selenium framework several UI patterns to exercise without nee
         |   `-- utils/
         `-- test/java/com/example/tests/
             |-- form/
+            |-- accessibility/
             |-- frames/
             |-- login/
             |-- navigation/
@@ -154,6 +155,7 @@ The suite follows the Page Object Model:
 
 The TestNG suite covers:
 
+- Keyboard tab order and Enter activation for the login flow, plus visible programmatic labels for username and password fields
 - Valid admin login
 - Valid tester login
 - Invalid login error handling
